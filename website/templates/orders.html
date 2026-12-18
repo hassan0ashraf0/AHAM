@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('orders') }} — AHAM{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="eyebrow">{{ t('member_area')|upper }}</div><h1>{{ t('orders') }}<em>.</em></h1></section>
+<section class="section-wrap"><div class="table-wrap"><table class="data-table"><thead><tr><th>{{ t('order_number') }}</th><th>{{ t('date') }}</th><th>{{ t('total') }}</th><th>{{ t('order_status') }}</th><th>{{ t('payment_status') }}</th><th></th></tr></thead><tbody>{% for o in orders %}<tr><td><strong>{{ o.order_number }}</strong></td><td>{{ o.created_at }}</td><td>{{ money(o.total_piasters) }}</td><td><span class="status-pill">{{ o.status }}</span></td><td>{{ o.payment_status }}</td><td><a class="text-link" href="/orders/{{ o.order_id }}">{{ t('details') }} ↗</a></td></tr>{% else %}<tr><td colspan="6">{{ t('no_orders') }} <a href="/catalog">{{ t('start_shopping') }}</a>.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

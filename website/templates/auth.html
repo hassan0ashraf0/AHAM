@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('login') if mode=='login' else t('register') }} — AHAM{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-art"><span class="eyebrow">AHAM / MEMBER AREA</span><h1>{{ t('your_game') }}</h1><p>{{ t('keep_details') }}</p><div class="auth-mark">A.</div></div><div class="auth-form-wrap"><form method="post" class="form-card auth-form"><input type="hidden" name="csrf_token" value="{{ csrf }}"><span class="eyebrow">{{ t('welcome_back')|upper if mode=='login' else t('join_store')|upper }}</span><h2>{{ t('login') if mode=='login' else t('register') }}</h2>
+{% if mode=='register' %}<label>{{ t('full_name') }}<input name="full_name" required minlength="2" autocomplete="name"></label><label>{{ t('phone') }}<input name="phone" autocomplete="tel"></label>{% endif %}
+<label>{{ t('email') }}<input type="email" name="email" required autocomplete="email"></label><label>{{ t('password') }}<input type="password" name="password" required minlength="8" autocomplete="{{ 'current-password' if mode=='login' else 'new-password' }}"></label>
+{% if mode=='register' %}<label>{{ t('confirm_password') }}<input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"></label>{% else %}<input type="hidden" name="next" value="{{ next or '' }}">{% endif %}
+<button class="button button-dark full-width" type="submit">{{ t('login') if mode=='login' else t('register') }} ↗</button><p class="auth-switch">{% if mode=='login' %}{{ t('new_here') }} <a href="/register">{{ t('register') }}</a>{% else %}{{ t('already_registered') }} <a href="/login">{{ t('login') }}</a>{% endif %}</p></form></div></section>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="AHAM — sportswear, footwear, equipment and football jerseys.">
+  <title>{% block title %}AHAM{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ 'rtl' if dir == 'rtl' else 'ltr' }}">
+  <div class="announcement">{{ t('performance_street_football')|upper }} <span>—</span> {{ t('egypt')|upper }}</div>
+  <header class="site-header">
+    <a class="brand-lockup" href="/" aria-label="AHAM home"><span class="brand-symbol">A</span><span>AHAM</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/"{% if active_nav == "home" %} class="nav-active" aria-current="page"{% endif %}>{{ t('home') }}</a>
+      <a href="/catalog"{% if active_nav == "shop" %} class="nav-active" aria-current="page"{% endif %}>{{ t('shop') }}</a>
+      <a href="/catalog?category=1"{% if active_nav == "category-1" %} class="nav-active" aria-current="page"{% endif %}>{{ t('tshirts') }}</a>
+      <a href="/catalog?category=2"{% if active_nav == "category-2" %} class="nav-active" aria-current="page"{% endif %}>{{ t('shoes') }}</a>
+      <a href="/catalog?category=3"{% if active_nav == "category-3" %} class="nav-active" aria-current="page"{% endif %}>{{ t('shorts_pants') }}</a>
+      <a href="/catalog?category=4"{% if active_nav == "category-4" %} class="nav-active" aria-current="page"{% endif %}>{{ t('accessories') }}</a>
+      <a href="/catalog?category=5"{% if active_nav == "category-5" %} class="nav-active" aria-current="page"{% endif %}>{{ t('gloves') }}</a>
+      <a href="/catalog?subcategory=2"{% if active_nav == "jerseys" %} class="nav-active" aria-current="page"{% endif %}>{{ t('jerseys') }}</a>
+    </nav>
+    <div class="header-actions">
+      <form class="header-search" action="/catalog" method="get">
+        <span aria-hidden="true">⌕</span><input name="q" placeholder="{{ t('search') }}" aria-label="{{ t('search') }}">
+      </form>
+      <div class="language-switch"><a class="{{ 'active' if lang == 'en' else '' }}" href="/lang/en?next={{ current_url|urlencode }}">EN</a><span>/</span><a class="{{ 'active' if lang == 'ar' else '' }}" href="/lang/ar?next={{ current_url|urlencode }}">ع</a></div>
+      <a class="icon-link account-link" href="{{ '/account' if user else '/login' }}" aria-label="{{ t('account') }}">♙</a>
+      <a class="icon-link cart-link" href="/cart" aria-label="{{ t('cart') }}">▢<span class="cart-count">{{ cart_count }}</span></a>
+      {% if user and user.role == 'admin' %}<a class="admin-shortcut" href="/admin">ADMIN</a>{% endif %}
+    </div>
+  </header>
+
+  <main>
+    {% if flashes %}<div class="flash-stack">{% for f in flashes %}<div class="flash flash-{{ f.kind }}">{{ f.message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div><a class="brand-lockup footer-brand" href="/"><span class="brand-symbol">A</span><span>AHAM</span></a><p>{{ t('hero_sub') }}</p></div>
+      <div><h4>{{ t('explore')|upper }}</h4><a href="/catalog">{{ t('shop') }}</a><a href="/catalog?subcategory=2">{{ t('jerseys') }}</a><a href="/about">{{ t('about') }}</a></div>
+      <div><h4>{{ t('support')|upper }}</h4><a href="/contact">{{ t('contact') }}</a><a href="/account">{{ t('account') }}</a><a href="/orders">{{ t('orders') }}</a></div>
+      <div><h4>{{ t('your_account')|upper }}</h4>{% if user %}<span>{{ user.full_name }}</span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="footer-logout">{{ t('logout') }}</button></form>{% else %}<a href="/login">{{ t('login') }}</a><a href="/register">{{ t('register') }}</a>{% endif %}</div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 AHAM</span><span>{{ t('footer_note') }}</span><span>{{ t('made_for_movement')|upper }}</span></div>
+  </footer>
+  <script src="/static/js/app.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

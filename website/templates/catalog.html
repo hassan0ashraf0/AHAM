@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('shop') }} — AHAM{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="eyebrow">{{ t('store')|upper }} / 01</div><h1>{{ t('shop') }}<em>.</em></h1><p>{{ t('find_gear') }}</p></section>
+<div class="catalog-layout section-wrap">
+  <aside class="filter-panel"><div class="filter-title"><h3>{{ t('filter') }}</h3><a href="/catalog">{{ t('clear') }}</a></div><form action="/catalog" method="get">
+    <input type="hidden" name="q" value="{{ filters.get('q','') }}">
+    <label>{{ t('category') }}<select name="category"><option value="">{{ t('all') }}</option>{% for c in categories %}<option value="{{ c.category_id }}" {{ 'selected' if filters.get('category') == c.category_id|string else '' }}>{{ c.name_ar if lang == 'ar' else c.name_en }}</option>{% endfor %}</select></label>
+    <label>{{ t('subcategory') }}<select name="subcategory"><option value="">{{ t('all') }}</option>{% for s in subcategories %}<option value="{{ s.subcategory_id }}" {{ 'selected' if filters.get('subcategory') == s.subcategory_id|string else '' }}>{{ s.name_ar if lang == 'ar' else s.name_en }}</option>{% endfor %}</select></label>
+    <label>{{ t('brand') }}<select name="brand"><option value="">{{ t('all') }}</option>{% for b in brands %}<option value="{{ b.brand_id }}" {{ 'selected' if filters.get('brand') == b.brand_id|string else '' }}>{{ b.name }}</option>{% endfor %}</select></label>
+    <div class="filter-two"><label>{{ t('min_egp')|upper }}<input type="number" min="0" step="1" name="min_price" value="{{ filters.get('min_price','') }}"></label><label>{{ t('max_egp')|upper }}<input type="number" min="0" step="1" name="max_price" value="{{ filters.get('max_price','') }}"></label></div>
+    <label>{{ t('size') }}<input name="size" value="{{ filters.get('size','') }}" placeholder="{{ t('size_example') }}"></label>
+    <label>{{ t('color') }}<input name="color" value="{{ filters.get('color','') }}" placeholder="{{ t('color_example') }}"></label>
+    <label>{{ t('availability') }}<select name="availability"><option value="">{{ t('all') }}</option><option value="in_stock" {{ 'selected' if filters.get('availability')=='in_stock' else '' }}>{{ t('in_stock') }}</option><option value="out_stock" {{ 'selected' if filters.get('availability')=='out_stock' else '' }}>{{ t('out_stock') }}</option></select></label>
+    <label>{{ t('sort') }}<select name="sort"><option value="newest" {{ 'selected' if filters.get('sort','newest')=='newest' else '' }}>{{ t('newest') }}</option><option value="price_asc" {{ 'selected' if filters.get('sort')=='price_asc' else '' }}>{{ t('low_high') }}</option><option value="price_desc" {{ 'selected' if filters.get('sort')=='price_desc' else '' }}>{{ t('high_low') }}</option><option value="best_sellers" {{ 'selected' if filters.get('sort')=='best_sellers' else '' }}>{{ t('popular') }}</option></select></label>
+    <button class="button button-dark full-width" type="submit">{{ t('apply') }}</button>
+  </form></aside>
+  <section class="catalog-results"><div class="catalog-topline"><span>{{ products|length }} {{ t('products_count')|upper }}</span><span>{{ t('store_egypt')|upper }}</span></div>{% if products %}<div class="product-grid">{% for product in products %}{% include '_product_card.html' %}{% endfor %}</div>{% else %}<div class="empty-state"><span>⌕</span><h2>{{ t('no_products') }}</h2><a class="button button-dark" href="/catalog">{{ t('clear') }}</a></div>{% endif %}</section>
+</div>
+{% endblock %}

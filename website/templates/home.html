@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}AHAM — {{ t('welcome') }}{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> {{ t('sports_edit')|upper }}</div><h1>{{ t('welcome') }}<br><em>{{ t('own_game')|upper }}</em></h1><p>{{ t('hero_sub') }}</p><div class="hero-buttons"><a class="button button-accent" href="/catalog">{{ t('shop_now') }} <span>↗</span></a><a class="button button-glass" href="/catalog?subcategory=2">{{ t('shop_jerseys') }}</a></div><div class="hero-stats"><div><strong>{{ jerseys|length }}</strong><span>{{ t('club_jerseys')|upper }}</span></div><div><strong>03</strong><span>{{ t('sports_brands')|upper }}</span></div><div><strong>10</strong><span>{{ t('max_units_sku')|upper }}</span></div></div></div>
+  <div class="hero-art"><img class="hero-photo" src="/static/images/aham-hero.webp" alt="Track athlete sprinting in a stadium" width="1500" height="1241" fetchpriority="high"></div>
+</section>
+<section class="category-strip section-wrap"><div class="section-heading"><div><span class="eyebrow">{{ t('find_field')|upper }}</span><h2>{{ t('categories') }}</h2></div><a class="text-link" href="/catalog">{{ t('view_all') }} ↗</a></div><div class="category-grid">
+{% for c in categories %}<a class="category-tile category-{{ c.category_id }}" href="/catalog?category={{ c.category_id }}"><span class="category-index">0{{ c.category_id }}</span><strong>{{ c.name_ar if lang == 'ar' else c.name_en }}</strong><span class="category-arrow">↗</span></a>{% endfor %}
+</div></section>
+<section class="section-wrap product-section"><div class="section-heading"><div><span class="eyebrow">{{ t('curated')|upper }}</span><h2>{{ t('featured') }}</h2></div><a class="text-link" href="/catalog?sort=best_sellers">{{ t('view_all') }} ↗</a></div><div class="product-grid">{% for product in featured %}{% include '_product_card.html' %}{% endfor %}</div></section>
+<section class="jersey-banner"><div><span class="eyebrow">{{ t('club_collection')|upper }}</span><h2>{{ t('your_colours') }}</h2><p>{{ t('from_madrid') }}</p><a class="button button-accent" href="/catalog?subcategory=2">{{ t('shop_jerseys') }} ↗</a></div><div class="jersey-team-list"><span>REAL MADRID</span><span>FC BARCELONA</span><span>LIVERPOOL</span><span>AL AHLY</span><span>ZAMALEK</span><span>{{ t('more_clubs')|upper }}</span></div></section>
+<section class="section-wrap product-section"><div class="section-heading"><div><span class="eyebrow">{{ t('just_landed')|upper }}</span><h2>{{ t('new_arrivals') }}</h2></div><a class="text-link" href="/catalog?sort=newest">{{ t('view_all') }} ↗</a></div><div class="product-grid">{% for product in newest %}{% include '_product_card.html' %}{% endfor %}</div></section>
+<section class="brand-band"><span>NIKE</span><span>adidas</span><span>PUMA</span><small>{{ t('three_icons')|upper }}</small></section>
+{% endblock %}

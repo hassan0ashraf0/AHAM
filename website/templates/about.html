@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('about') }} — AHAM{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="eyebrow">{{ t('the_idea')|upper }}</div><h1>SPORTS<br><em>STORE.</em></h1><p>{{ t('built_around') }}</p></section>
+<section class="section-wrap about-copy"><div class="about-number">01</div><div><h2>{{ t('gear_game') }}</h2><p>{{ t('about_description') }}</p><p>{{ t('about_sample_note') }}</p><a class="button button-dark" href="/catalog">{{ t('explore_store') }} ↗</a></div></section>
+{% endblock %}
